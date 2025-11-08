@@ -1,0 +1,177 @@
+body {
+  font-family: Arial, sans-serif;
+  background: radial-gradient(circle at top, #1e1b4b, #000);
+  margin: 0;
+  padding: 0;
+  direction: rtl;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: rgba(0, 0, 0, 0.6);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+h1{
+color: #ffffff;
+}
+
+.logo {
+  background: linear-gradient(to right, #6366f1, #ec4899);
+  color: white;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.lang-buttons button {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border: none;
+  margin-left: 5px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.lang-buttons button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+h2{
+  color: white;
+}
+
+.btn-like {
+  display: inline-block;
+  padding: 8px 20px;
+  background: linear-gradient(90deg, #6366f1, #ec4899);
+  border: none;
+  border-radius: 30px;
+  color: #fff;
+  font-weight: bold;
+  text-decoration: none;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  transition: 0.3s;
+}
+
+.btn-like:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+  background: linear-gradient(90deg, #ec4899, #6366f1);
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  margin: 30px;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 10px;
+  width: 220px;
+  cursor: pointer;
+  transition: 0.4s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+
+section {
+  padding: 20px;
+  
+}
+
+.card img {
+  width: 100%;
+  border-radius: 16px;
+}
+
+
+
+h3{
+  color: white;
+}
+
+.more-link {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: radial-gradient(circle at top, #1e1b4b, #000);
+  color: rgb(255, 255, 255);
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.more-link:hover {
+  background: radial-gradient(circle at top, #1e1b4b, #000);
+}
+
+footer {
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  text-align: center;
+  padding: 10px;
+  margin-top: 20px;
+}
+
+/* פריסה: תמונה מימין + ביוגרפיה משמאל */
+.cards1{
+  display: grid;
+  grid-template-columns: 260px 1fr; /* רוחב התמונה + הטקסט */
+  gap: 20px;
+  margin: 30px;
+  align-items: start;
+}
+
+/* התמונה העליונה בצד ימין */
+.cards1 img.card1{
+  width: 260px;           /* קיבוע רוחב נוח */
+  height: auto;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.05);
+}
+
+/* קופסת הביוגרפיה */
+.cards1 h3.card1{
+  margin: 0;              /* בלי מרווחים סביב */
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  line-height: 1.8;
+  color: #fff;
+  width: auto;            /* מבטל את ה־width:220px שהיה */
+}
+footer {
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  text-align: center;
+  padding: 10px;
+  margin-top: 20px;
+}
+
+/* התאמה למסכים צרים: אחד מתחת לשני */
+@media (max-width: 700px){
+  .cards1{
+    grid-template-columns: 1fr; /* התמונה מעל, הביוגרפיה מתחת */
+  }
+  .cards1 img.card1{
+    width: 100%;
+  }
+}
+
