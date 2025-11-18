@@ -3,6 +3,9 @@ const bellaBindings = {
   bioText: ".cards1 h3.card1",
   backLink: "header .btn-like", // "חזרה"
 
+  // טקסט יצירת קשר (h4)
+  contactText: ".cards1 h4.card1",
+
   // כותרות הספרים:
   book1Title: ".frames .frame:nth-child(1) h2",
   book2Title: ".frames .frame:nth-child(2) h2",
@@ -19,6 +22,9 @@ const bellaDict = {
       "נולדה בשנת 1950. בשנת 1967 סיימה את לימודיה בבית הספר. בוגרת המכון לתרבות בלנינגרד (המחלקה למידע טכני). בשנת 1990 עלתה לישראל יחד עם כל משפחתה. התעניינה במיוחד בייחודיה של הדקדוק העברי (העברית). תחביב זה הוביל אותה להוצאתם לאור של שני ספרים: \"מדברים יפה ונכון\" ו־\"1 + 1\", המסייעים לדוברי רוסית בישראל להסתגל ביתר קלות לחברה הישראלית.",
     backLink: "חזרה",
 
+    // טקסט יצירת קשר
+    contactText: "לקניית הספרים - 054-477-9492\nstrasner.el@gmail.com",
+
     // כותרות הספרים
     book1Title: "הספר \"1+1\"",
     book2Title: "הספר \"מדברים יפה ונכון\"",
@@ -30,24 +36,28 @@ const bellaDict = {
   ru: {
     headerTitle: "Книги Беллы",
     bioText:
-      "1950 года рождения. В 1967 году закончила школу. Выпускница Ленинградского института культуры (отделение технической информации). В 1990 году эмигрировала с семьёй в Израиль. Увлеклась особенностями грамматики еврейского языка (иврита). Увлечение вылилось в издание двух книг: «Говорим красиво и правильно» и «1 + 1», которые помогают русскоязычным израильтянам легче адаптироваться в израильском обществе.",
+      "Родилась в 1950 году. В 1967 году закончила школу. Выпускница Ленинградского института культуры (отделение технической информации). В 1990 году переехала в Израиль вместе со всей семьёй. Её особенно заинтересовали особенности грамматики иврита. Это увлечение привело к изданию двух книг: «Говорим красиво и правильно» и «1 + 1», которые помогают русскоязычным жителям Израиля легче адаптироваться в израильском обществе.",
     backLink: "Назад",
+
+    contactText: "Для покупки книг: 054-477-9492\nstrasner.el@gmail.com",
 
     book1Title: "Книга «1+1»",
     book2Title: "Книга «Говорим красиво и правильно»",
-    book1Aria: "Онлайн-просмотр книги 1+1",
+    book1Aria: "Онлайн-просмотр книги «1+1»",
     book2Aria: "Онлайн-просмотр книги «Говорим красиво и правильно»",
   },
   en: {
     headerTitle: "Bella’s Books",
     bioText:
-      "Born in 1950. Graduated high school in 1967. Alumna of the Leningrad Institute of Culture (Technical Information Department). In 1990 she emigrated to Israel with her entire family. She became interested in the unique aspects of Hebrew grammar, which led to the publication of two books: “Speaking Beautifully and Correctly” and “1 + 1,” helping Russian-speaking Israelis adapt more easily to Israeli society.",
+      "Born in 1950. She graduated high school in 1967. She is an alumna of the Leningrad Institute of Culture (Technical Information Department). In 1990 she immigrated to Israel with her entire family. She became particularly interested in the unique aspects of Hebrew grammar. This passion led her to publish two books: “Speaking Beautifully and Correctly” and “1 + 1,” which help Russian-speaking Israelis adapt more easily to Israeli society.",
     backLink: "Back",
+
+    contactText: "To purchase the books: 054-477-9492\nstrasner.el@gmail.com",
 
     book1Title: "Book “1+1”",
     book2Title: "Book “Speaking Beautifully and Correctly”",
-    book1Aria: "Online view of the book 1+1",
-    book2Aria: "Online view of the book Speaking Beautifully and Correctly",
+    book1Aria: "Online view of the book “1+1”",
+    book2Aria: "Online view of the book “Speaking Beautifully and Correctly”",
   },
 };
 
@@ -77,7 +87,16 @@ function applyBellaLang(lang) {
     if (!el) return;
 
     // אם זה אחד מהשדות הטקסטואליים – תחליף טקסט
-    if (["headerTitle", "bioText", "backLink", "book1Title", "book2Title"].includes(key)) {
+    if (
+      [
+        "headerTitle",
+        "bioText",
+        "backLink",
+        "contactText",
+        "book1Title",
+        "book2Title",
+      ].includes(key)
+    ) {
       if (typeof dict[key] === "string") el.textContent = dict[key];
     }
 
@@ -89,6 +108,13 @@ function applyBellaLang(lang) {
       el.setAttribute("title", dict.book2Aria);
     }
   });
+
+  // עדכון עיצוב לפי שפה
+  if (isRTL) {
+    document.body.style.textAlign = "right";
+  } else {
+    document.body.style.textAlign = "left";
+  }
 }
 
 // הכפתורים בדף כבר קוראים setLang(...)
